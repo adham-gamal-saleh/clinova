@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next
+/out
+
+# local env (never commit secrets)
+.env
+.env*.local
+
+# local sqlite database
+prisma/dev.db
+prisma/dev.db-journal
+prisma/*.db
+prisma/*.db-journal
+
+# build / tooling artifacts
+*.tsbuildinfo
+.dev-server.log
+.tmp*
+
+# os
+.DS_Store
+Thumbs.db
