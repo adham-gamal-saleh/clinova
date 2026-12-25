@@ -24,14 +24,16 @@
 - **تكامل واتساب الرسمي (`/api/webhooks/whatsapp`)** + **مسار التذكيرات (`/api/cron/reminders`)**.
 
 ## التشغيل محلياً
+> المشروع بيستخدم **PostgreSQL** (مثلاً قاعدة بيانات مجانية من [Neon](https://neon.tech)).
+
 ```bash
 npm install
-cp .env.example .env
+cp .env.example .env   # ثم ضع DATABASE_URL الخاص بـ PostgreSQL
 npx prisma db push
 npm run db:seed
 npm run dev
 ```
-> ملاحظة: ملف `.env` غير مرفق في النسخ المضغوطة لأسباب أمنية — انسخه من `.env.example` أولاً. أمر `npm install` يشغّل `prisma generate` تلقائياً.
+> ملاحظة: ملف `.env` غير مرفق لأسباب أمنية — انسخه من `.env.example` أولاً. أمر `npm install` يشغّل `prisma generate` تلقائياً.
 افتح المتصفح على `http://localhost:3000`.
 
 ### حسابات الديمو الجاهزة
@@ -47,9 +49,9 @@ npm test
 ```
 
 ## النشر أونلاين (Production)
-1. أنشئ قاعدة بيانات PostgreSQL (على **Neon** أو **Supabase**).
-2. عدّل `provider = "postgresql"` في `prisma/schema.prisma`.
-3. ارفع المشروع على **Vercel** وأضف متغيرات البيئة التالية من `.env.example`:
+1. أنشئ قاعدة بيانات PostgreSQL (على **Neon** أو **Supabase**) واضبط `DATABASE_URL` (يفضل رابط الـ pooler مع `?pgbouncer=true`) و`DATABASE_URL_UNPOOLED`.
+2. شغّل `npx prisma db push` ثم `npm run db:seed` على قاعدة البيانات.
+3. ارفع المشروع على **Vercel** (مثلاً `vercel deploy --prod`) وأضف متغيرات البيئة التالية:
    - `DATABASE_URL`
    - `JWT_SECRET`
    - `GEMINI_API_KEY` (اختياري — يعطي ردود LLM كاملة مع Tool Calling؛ وبدونه يعمل المحرك المدمج تلقائياً)
